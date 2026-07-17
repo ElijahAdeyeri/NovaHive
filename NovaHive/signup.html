@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up — NovaHive</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>main{max-width:420px;margin:40px auto;padding:16px}</style>
+</head>
+<body>
+  <header class="site-header"><div class="brand"><img src="assets/logo.svg" class="logo" alt=""/><span class="site-name">NovaHive</span></div></header>
+  <main>
+    <div class="auth-wrap" style="display:flex;align-items:center;justify-content:center;min-height:70vh;padding:20px">
+      <div class="auth-card" style="width:420px;background:var(--card);border-radius:14px;padding:28px;box-shadow:0 12px 30px rgba(16,24,40,.08);">
+        <div style="text-align:center;margin-bottom:12px">
+          <svg width="84" height="28" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#0b3d91"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+            <g>
+              <rect x="0" y="0" width="40" height="40" rx="6" fill="#0b3d91"/>
+              <path d="M8 10 L24 10 L20 24 L12 24 Z" fill="#ff8a00"/>
+              <text x="52" y="28" font-family="Segoe UI, Arial" font-size="20" fill="url(#lg2)" font-weight="700">NovaHive</text>
+            </g>
+          </svg>
+        </div>
+        <h3 style="text-align:center;margin:6px 0 4px">Create Account</h3>
+        <p style="text-align:center;color:var(--muted);margin:0 0 18px">Join NovaHive and start shopping</p>
+
+        <form id="signupForm" style="display:block">
+          <label style="display:block;margin-bottom:10px">
+            <input id="fullName" type="text" placeholder="Full Name" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+          </label>
+          <label style="display:block;margin-bottom:10px">
+            <input id="email" type="email" placeholder="Email address" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+          </label>
+          <label style="display:block;margin-bottom:10px;position:relative">
+            <input id="password" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+            <button type="button" id="pwdToggle1" style="position:absolute;right:12px;top:10px;border:0;background:none;cursor:pointer">👁️</button>
+          </label>
+          <label style="display:block;margin-bottom:10px;position:relative">
+            <input id="password2" type="password" placeholder="Confirm Password" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+            <button type="button" id="pwdToggle2" style="position:absolute;right:12px;top:10px;border:0;background:none;cursor:pointer">👁️</button>
+          </label>
+
+          <button type="submit" style="width:100%;padding:12px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:600">Sign Up</button>
+
+          <div style="text-align:center;margin:14px 0;color:var(--muted)">or continue with</div>
+          <div style="display:flex;gap:10px;justify-content:space-between">
+            <button type="button" class="social" data-provider="google" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Google</button>
+            <button type="button" class="social" data-provider="facebook" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Facebook</button>
+            <button type="button" class="social" data-provider="twitter" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Twitter</button>
+          </div>
+
+          <div style="text-align:center;margin-top:14px;color:var(--muted)">Already have an account? <a href="login.html" style="color:var(--accent);text-decoration:none">Login</a></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      function readLS(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+      function saveLS(k,v){localStorage.setItem(k,JSON.stringify(v))}
+      const toggle1 = document.getElementById('pwdToggle1'); const p1 = document.getElementById('password');
+      const toggle2 = document.getElementById('pwdToggle2'); const p2 = document.getElementById('password2');
+      toggle1.addEventListener('click',()=>{ p1.type = p1.type==='password' ? 'text' : 'password' });
+      toggle2.addEventListener('click',()=>{ p2.type = p2.type==='password' ? 'text' : 'password' });
+      document.querySelectorAll('.social').forEach(b=>b.addEventListener('click',()=>alert('Social login stub: '+b.dataset.provider)));
+      document.getElementById('signupForm').addEventListener('submit', function(e){ e.preventDefault(); const name = document.getElementById('fullName').value; const email = document.getElementById('email').value; const pw = document.getElementById('password').value; const pw2 = document.getElementById('password2').value; if(pw!==pw2){ alert('Passwords do not match'); return };
+        const users = readLS('users',[]); users.push({name,email,when:new Date().toISOString()}); saveLS('users',users); saveLS('currentUser', name); location.href='NovaHive.html';
+      });
+    })();
+  </script>
+</body>
+</html>

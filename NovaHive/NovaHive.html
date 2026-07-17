@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovaHive — Marketplace</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta name="description" content="NovaHive — modern marketplace demo" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="NovaHive logo" class="logo" />
+        <span class="site-name">NovaHive</span>
+      </div>
+      <nav class="main-nav">
+        <a href="NovaHive.html" class="active">Home</a>
+        <a href="seller-dashboard.html">Seller</a>
+        <a href="admin.html">Admin</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+      <div class="actions">
+        <input id="search" placeholder="Search products..." />
+        <button id="loginBtn">Login</button>
+        <button id="signupBtn">Sign Up</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="welcomeOverlay" style="padding:18px;background:linear-gradient(90deg,rgba(255,250,240,.95),transparent);border-radius:8px;margin-bottom:16px">
+        <strong>New:</strong> If you're a seller, <a href="signup.html">create an account</a> to set up your market.
+      </div>
+      <section class="slideshow" id="slideshow">
+        <div class="slides">
+          <div class="slide" style="background-image:linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.2)), url('https://picsum.photos/1200/400?1')">
+            <div class="slide-content"><h2>Welcome to NovaHive</h2><p>Discover curated items.</p></div>
+          </div>
+          <div class="slide" style="background-image:linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.2)), url('https://picsum.photos/1200/400?2')">
+            <div class="slide-content"><h2>Shop the latest</h2><p>Fast checkout & seller tools.</p></div>
+          </div>
+          <div class="slide" style="background-image:linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.2)), url('https://picsum.photos/1200/400?3')">
+            <div class="slide-content"><h2>Join sellers</h2><p>Grow your market on NovaHive.</p></div>
+          </div>
+        </div>
+        <div class="slide-controls">
+          <button id="prev">‹</button>
+          <button id="next">›</button>
+        </div>
+      </section>
+
+      <section class="catalog">
+        <aside class="filters">
+          <h3>Categories</h3>
+          <ul id="categories"></ul>
+        </aside>
+        <section class="products">
+          <div class="toolbar">
+            <div id="results-count"></div>
+            <select id="sort">
+              <option value="default">Sort</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+            </select>
+          </div>
+          <div id="product-grid" class="product-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <img class="product-image" src="" alt="" />
+        <h4 class="product-title"></h4>
+        <div class="product-meta">
+          <div class="price"></div>
+          <button class="add-to-cart">Add</button>
+        </div>
+        <div class="tryon-area hidden">
+          <div class="tryon-product"></div>
+          <div class="tryon-user"></div>
+        </div>
+      </article>
+    </template>
+
+    <footer class="site-footer">© NovaHive</footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

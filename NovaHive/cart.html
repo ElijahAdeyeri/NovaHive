@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — NovaHive</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>main{max-width:900px;margin:20px auto;padding:0 16px}</style>
+</head>
+<body>
+  <header class="site-header"><div class="brand"><img src="assets/logo.svg" class="logo" alt=""/><span class="site-name">NovaHive</span></div></header>
+  <main>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div id="cartTotal"></div>
+  </main>
+
+  <script>
+    function readLS(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+    function saveLS(k,v){localStorage.setItem(k,JSON.stringify(v))}
+    function render(){const items = readLS('cart',[]); const el=document.getElementById('cartItems'); el.innerHTML=''; if(!items.length){el.textContent='Cart empty.'; document.getElementById('cartTotal').textContent=''; return} let total=0; items.forEach((it,i)=>{const d=document.createElement('div');d.style.border='1px solid #eee';d.style.padding='8px';d.style.margin='8px 0';d.innerHTML=`<img src='${it.image}' style='width:80px;height:60px;object-fit:cover;vertical-align:middle;margin-right:8px'/> <strong>${it.title}</strong> - $${it.price.toFixed(2)} <button data-i='${i}'>Remove</button>`; d.querySelector('button').addEventListener('click',()=>{items.splice(i,1);saveLS('cart',items);render();}); el.appendChild(d); total+=it.price;}); document.getElementById('cartTotal').textContent = 'Total: $' + total.toFixed(2)}
+    render();
+  </script>
+</body>
+</html>

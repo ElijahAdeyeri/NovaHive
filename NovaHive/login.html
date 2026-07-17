@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — NovaHive</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>main{max-width:420px;margin:40px auto;padding:16px}</style>
+</head>
+<body>
+  <header class="site-header"><div class="brand"><img src="assets/logo.svg" class="logo" alt=""/><span class="site-name">NovaHive</span></div></header>
+  <div id="toastContainer" class="toast-container"></div>
+  <main>
+    <div class="auth-wrap" style="display:flex;align-items:center;justify-content:center;min-height:70vh;padding:20px">
+      <div class="auth-card" style="width:420px;background:var(--card);border-radius:14px;padding:28px;box-shadow:0 12px 30px rgba(16,24,40,.08);">
+        <div style="text-align:center;margin-bottom:12px">
+          <!-- inline SVG logo -->
+          <svg width="84" height="28" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#0b3d91"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+            <g>
+              <rect x="0" y="0" width="40" height="40" rx="6" fill="#0b3d91"/>
+              <path d="M8 10 L24 10 L20 24 L12 24 Z" fill="#ff8a00"/>
+              <text x="52" y="28" font-family="Segoe UI, Arial" font-size="20" fill="url(#lg)" font-weight="700">NovaHive</text>
+            </g>
+          </svg>
+        </div>
+        <h3 style="text-align:center;margin:6px 0 4px">Welcome Back</h3>
+        <p style="text-align:center;color:var(--muted);margin:0 0 18px">Login to your account</p>
+
+        <form id="loginForm" style="display:block">
+          <label style="display:block;margin-bottom:10px">
+            <span style="display:block;font-size:13px;color:var(--muted);margin-bottom:6px">Email address</span>
+            <input id="email" type="email" placeholder="you@example.com" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+          </label>
+          <label style="display:block;margin-bottom:6px;position:relative">
+            <span style="display:block;font-size:13px;color:var(--muted);margin-bottom:6px">Password</span>
+            <input id="password" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:8px;border:1px solid #e6eef8;" required />
+            <button type="button" id="pwdToggle" style="position:absolute;right:12px;top:36px;border:0;background:none;cursor:pointer">👁️</button>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <label style="display:flex;flex-direction:column;gap:6px;flex:1">
+              <span style="display:flex;align-items:center;gap:8px;font-size:14px">
+                <input id="remember" type="checkbox" /> <span>Remember me</span>
+              </span>
+              <small style="color:var(--muted);font-size:12px">Check this to stay signed in on this device.</small>
+            </label>
+            <a href="#" id="forgot" style="color:var(--accent);text-decoration:none">Forgot password?</a>
+          </div>
+
+          <button type="submit" style="width:100%;padding:12px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:600">Login</button>
+
+          <div style="text-align:center;margin:14px 0;color:var(--muted)">or continue with</div>
+          <div style="display:flex;gap:10px;justify-content:space-between">
+            <button type="button" class="social" data-provider="google" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Google</button>
+            <button type="button" class="social" data-provider="facebook" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Facebook</button>
+            <button type="button" class="social" data-provider="apple" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:#fff">Apple</button>
+          </div>
+
+          <div style="text-align:center;margin-top:14px;color:var(--muted)">Don't have an account? <a href="signup.html" style="color:var(--accent);text-decoration:none">Sign up</a></div>
+        </form>
+
+        <!-- onboarding panel (hidden until basic login) -->
+        <div id="onboard" class="hidden" style="margin-top:18px">
+          <h4 style="margin:0 0 8px">Set up your account</h4>
+          <label style="display:block;margin-top:8px">Country<br/><input id="country" type="text" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e6eef8"/></label>
+          <label style="display:block;margin-top:8px">Price<br/><input id="defaultPrice" type="number" step="0.01" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e6eef8"/></label>
+          <div style="display:flex;gap:8px;margin-top:10px"><button id="finishOnboard" style="flex:1;padding:10px;border-radius:8px;background:var(--accent);color:#fff;border:0">Continue</button><button id="skipOnboard" style="flex:1;padding:10px;border-radius:8px;border:1px solid #ddd;background:#fff">Skip</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      // toast notification system
+      function showToast(message, type='success', duration=3000){
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(()=>{
+          toast.classList.add('hidden');
+          setTimeout(()=>toast.remove(), 300);
+        }, duration);
+      }
+
+      function readLS(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+      function saveLS(k,v){localStorage.setItem(k,JSON.stringify(v))}
+      function isValidEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
+      const pwdToggle = document.getElementById('pwdToggle'); const pwd = document.getElementById('password');
+      pwdToggle.addEventListener('click',()=>{ if(pwd.type==='password') pwd.type='text'; else pwd.type='password'; });
+      document.querySelectorAll('.social').forEach(b=>b.addEventListener('click',()=>alert('Social login stub: '+b.dataset.provider)));
+
+      // auto-redirect if the user previously chose Remember me
+      const remembered = readLS('rememberMe', false);
+      const savedUser = localStorage.getItem('currentUser');
+      if(remembered && savedUser){
+        showToast('Welcome back, '+savedUser+'! Redirecting...', 'success', 1800);
+        setTimeout(()=> location.href='admin.html', 1800);
+      }
+
+      // login flow: capture email/password and redirect to the add-product dashboard
+      document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        if(!isValidEmail(email)){
+          showToast('Invalid email or password.', 'error');
+          return;
+        }
+        if(password.length < 8){
+          showToast('Password must be at least 8 characters.', 'error');
+          return;
+        }
+        const remember = document.getElementById('remember').checked;
+        const name = email.split('@')[0];
+        saveLS('currentUser', name);
+        saveLS('rememberMe', remember);
+        if(!remember) localStorage.removeItem('rememberMe');
+        showToast('Login successful. Redirecting...', 'success', 1200);
+        setTimeout(()=> location.href='admin.html', 1200);
+      });
+
+      // onboarding handlers (guarded to avoid errors if the elements are absent)
+      const finishOnboardButton = document.getElementById('finishOnboard');
+      const skipOnboardButton = document.getElementById('skipOnboard');
+      if(finishOnboardButton){
+        finishOnboardButton.addEventListener('click', ()=>{
+          const pending = readLS('pendingLogin',{});
+          const country = document.getElementById('country').value;
+          const name = (pending.email || '').split('@')[0] || 'User';
+          const users = readLS('users',[]);
+          users.push({email:pending.email,name,when:new Date().toISOString(),country});
+          saveLS('users',users);
+          saveLS('currentUser', name);
+          location.href='seller-dashboard.html';
+        });
+      }
+      if(skipOnboardButton){
+        skipOnboardButton.addEventListener('click', ()=>{
+          const pending = readLS('pendingLogin',{});
+          const name = (pending.email || '').split('@')[0] || 'User';
+          saveLS('currentUser', name);
+          location.href='seller-dashboard.html';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
