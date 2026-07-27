@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaHive — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="dashboardPage" class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="logo-circle">N</div>
+        <div>
+          <p class="eyebrow">MarketPlace</p>
+          <strong>NovaHive</strong>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Products</a>
+        <a href="#" class="nav-link">Messages</a>
+        <a href="settings.html" class="nav-link">Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span>Logged in as</span>
+        <strong id="sidebarName">User</strong>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">MarketPlace / Dashboard</p>
+          <h1>NovaHive dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggle" class="mode-toggle">Dark</button>
+          <button id="logoutBtn" class="btn-secondary">Log out</button>
+        </div>
+      </header>
+
+      <section class="overview-cards">
+        <article class="stat-card">
+          <span>Login count</span>
+          <h2 id="loginCount">0</h2>
+          <p class="meta">Number of successful sign ins</p>
+        </article>
+        <article class="stat-card">
+          <span>Market views</span>
+          <h2 id="viewsCount">0</h2>
+          <p class="meta">Total visitors to your market</p>
+        </article>
+        <article class="stat-card">
+          <span>Current orders</span>
+          <h2>5</h2>
+          <p class="meta">Orders placed by customers</p>
+        </article>
+        <article class="stat-card">
+          <span>Messages</span>
+          <h2>12</h2>
+          <p class="meta">Customer conversations</p>
+        </article>
+      </section>
+
+      <section class="welcome-card">
+        <div>
+          <p class="eyebrow">Hello, seller</p>
+          <h2 id="welcomeText">Welcome to NovaHive</h2>
+        </div>
+        <div class="profile-pill">
+          <div id="dashboardAvatar" class="avatar-pill">NH</div>
+          <div>
+            <strong id="dashboardName">User</strong>
+            <span id="dashboardEmail">user@example.com</span>
+            <span class="meta" id="userRole">Seller</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Add new product</p>
+              <h3>Create a listing and share your product.</h3>
+            </div>
+            <span class="hint">Add title, price, description, and a small hint for buyers.</span>
+          </div>
+          <label class="field-label">
+            <span>Product title</span>
+            <input id="productTitle" type="text" placeholder="Product name" />
+          </label>
+          <label class="field-label">
+            <span>Price</span>
+            <input id="productPrice" type="number" placeholder="99.99" />
+          </label>
+          <label class="field-label">
+            <span>Description</span>
+            <textarea id="productDescription" placeholder="Enter a short product description"></textarea>
+          </label>
+          <button id="addProductBtn" type="button" class="btn-primary">Add product</button>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Your cart</p>
+              <h3>Book orders for checkout.</h3>
+            </div>
+          </div>
+          <div id="cartList" class="list-card"></div>
+          <label class="field-label">
+            <span>Item title</span>
+            <input id="cartProductTitle" type="text" placeholder="Order item name" />
+          </label>
+          <label class="field-label">
+            <span>Description</span>
+            <input id="cartProductDescription" type="text" placeholder="Short item details" />
+          </label>
+          <label class="field-label">
+            <span>Price</span>
+            <input id="cartProductPrice" type="number" placeholder="19.99" />
+          </label>
+          <button id="addToCartBtn" type="button" class="btn-secondary">Add item to cart</button>
+          <button id="checkoutBtn" type="button" class="btn-primary">Pay seller</button>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Orders</p>
+              <h3>Track your booked orders.</h3>
+            </div>
+          </div>
+          <div id="orderList" class="list-card"></div>
+        </article>
+
+        <article id="adminPanel" class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Admin insights</p>
+              <h3>Login and market view trends.</h3>
+            </div>
+          </div>
+          <div class="histogram">
+            <div><span>Logins</span><div class="bar"><div style="height:70%"></div></div></div>
+            <div><span>Views</span><div class="bar"><div style="height:50%"></div></div></div>
+            <div><span>Messages</span><div class="bar"><div style="height:60%"></div></div></div>
+          </div>
+          <button id="messageBtn" type="button" class="btn-secondary">Send message</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings — NovaHive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="settingsPage" class="settings-shell">
+    <header class="settings-header">
+      <div>
+        <p class="eyebrow">Settings</p>
+        <h1>Manage your profile</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="mode-toggle">Dark</button>
+        <a href="dashboard.html" class="btn-secondary">Back to dashboard</a>
+      </div>
+    </header>
+
+    <div class="settings-grid">
+      <section class="panel profile-panel">
+        <h3>Profile details</h3>
+        <label class="field-label">
+          <span>Full name</span>
+          <input id="profileName" type="text" placeholder="Your name" />
+        </label>
+        <label class="field-label">
+          <span>Email address</span>
+          <input id="profileEmail" type="email" disabled />
+        </label>
+        <label class="field-label">
+          <span>Upload profile image</span>
+          <input id="avatarUpload" type="file" accept="image/*" />
+        </label>
+        <button id="saveProfile" type="button" class="btn-primary">Save changes</button>
+      </section>
+
+      <section class="panel preview-panel">
+        <h3>Profile preview</h3>
+        <div class="profile-preview">
+          <div id="profileAvatar" class="profile-avatar">NH</div>
+          <div>
+            <strong id="previewName">Your name</strong>
+            <span id="previewEmail">your@email.com</span>
+          </div>
+        </div>
+        <p class="hint">Your updated name and image will appear on the dashboard and welcome message.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

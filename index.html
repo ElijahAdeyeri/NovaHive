@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaHive — Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container"></div>
+  <div class="login-container">
+    <section class="login-panel">
+      <div class="panel-header">
+        <div class="brand-mark">
+          <span class="brand-icon">N</span>
+          <div>
+            <p class="eyebrow">NovaHive</p>
+            <h1>Welcome back</h1>
+          </div>
+        </div>
+        <button id="themeToggle" class="mode-toggle">Dark</button>
+      </div>
+
+      <p class="intro-text">Sign in with your email address, receive a secure verification code, and continue to your marketplace dashboard.</p>
+
+      <form class="form-grid" onsubmit="return false;">
+        <label class="field-label">
+          <span>Email address</span>
+          <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+        </label>
+
+        <label class="field-label">
+          <span>Password</span>
+          <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password" />
+        </label>
+
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" id="rememberMe" /> Remember me</label>
+          <a href="#" class="small-link">Forgot password?</a>
+        </div>
+
+        <button id="loginStart" type="button" class="btn-primary">Send verification code</button>
+      </form>
+
+      <div id="verifySection" class="verify-panel hidden">
+        <p class="verify-text">A verification code has been sent to your email. Enter it below to continue.</p>
+        <label class="field-label">
+          <span>Verification code</span>
+          <input id="verificationCode" type="text" placeholder="123456" maxlength="6" />
+        </label>
+        <button id="verifyButton" type="button" class="btn-secondary">Verify & continue</button>
+      </div>
+    </section>
+
+    <section class="hero-panel">
+      <div class="hero-header">
+        <p class="eyebrow">Built for sellers</p>
+        <h2>Manage products, orders, and customers in one place.</h2>
+      </div>
+      <p class="hero-copy">NovaHive helps sellers build trust, track orders, and accept payments with a clean, modern dashboard experience.</p>
+      <div class="hero-stats">
+        <div><strong>1,204</strong><span>Products</span></div>
+        <div><strong>348</strong><span>Orders</span></div>
+        <div><strong>2,841</strong><span>Active users</span></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
