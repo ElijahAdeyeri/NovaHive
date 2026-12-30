@@ -253,7 +253,27 @@ button { cursor: pointer; }
 
 .dashboard-shell { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
 
-.sidebar { padding: 28px; border-radius: 28px; background: var(--surface); box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08); }
+.dashboard-body {
+  background: linear-gradient(135deg, #e8e7ff, #dceeff);
+}
+
+.dashboard-shell {
+  --surface: #f7f6ff;
+  --surface-strong: #eeedff;
+  --border: rgba(67, 56, 202, 0.14);
+}
+
+html[data-theme='dark'] .dashboard-body {
+  background: linear-gradient(135deg, #10152b, #14253a);
+}
+
+html[data-theme='dark'] .dashboard-shell {
+  --surface: #1b2038;
+  --surface-strong: #242a47;
+  --border: rgba(165, 180, 252, 0.18);
+}
+
+.sidebar { padding: 28px; border-radius: 28px; background: var(--surface); box-shadow: 0 20px 40px rgba(41, 37, 100, 0.12); }
 
 .nav-links { display: grid; gap: 10px; margin-top: 28px; }
 
@@ -267,7 +287,7 @@ button { cursor: pointer; }
 
 .overview-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 
-.stat-card { border-radius: 24px; padding: 24px; background: var(--surface); box-shadow: 0 18px 32px rgba(15, 23, 42, 0.06); }
+.stat-card { border-radius: 24px; padding: 24px; background: var(--surface); box-shadow: 0 18px 32px rgba(41, 37, 100, 0.1); }
 
 .stat-card span { display: block; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; }
 
@@ -276,7 +296,22 @@ button { cursor: pointer; }
 .meta { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
 
 .welcome-card,
-.panel { background: var(--surface); border-radius: 28px; padding: 24px; box-shadow: 0 18px 32px rgba(15, 23, 42, 0.06); }
+.panel { background: var(--surface); border-radius: 28px; padding: 24px; box-shadow: 0 18px 32px rgba(41, 37, 100, 0.1); }
+
+.dashboard-shell .sidebar,
+.dashboard-shell .stat-card,
+.dashboard-shell .welcome-card,
+.dashboard-shell .panel {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-shell .sidebar:hover,
+.dashboard-shell .stat-card:hover,
+.dashboard-shell .welcome-card:hover,
+.dashboard-shell .panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 42px rgba(41, 37, 100, 0.18);
+}
 
 .welcome-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 
